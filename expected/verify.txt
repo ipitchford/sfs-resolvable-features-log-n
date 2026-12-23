@@ -1,0 +1,27 @@
+PASS Lemma 1 identity, n=20  rel err 2.8e-15
+PASS Lemma 1 identity, n=40  rel err 8.9e-15
+PASS Gumbel autocorrelation s=0.0  0.500000000004
+PASS Gumbel autocorrelation s=0.7  0.443425746586
+PASS Gumbel autocorrelation s=3.0  0.090353319462
+PASS symbol at w=0.5  1.3651389007
+PASS symbol at w=2.0  0.0469341186
+PASS Gram(F0)=Ktilde (1,1)  0.3333333333
+PASS Gram(F0)=Ktilde (3,7)  0.0833195581
+PASS Gram(F0)=Ktilde (20,45)  0.0139860140
+PASS ||Ktilde||<=2, ||K||<=2 (N=2000)  1.67868 1.73586
+PASS paintbox: int phi_b = 2/b (n=30, k<1e6)  max dev 3.0e-05
+PASS n=100 ||G'-Kt||_F<0.5, ||G'-K||_F<0.55  0.4701 0.5025
+PASS n=100 counts-law in [0,3]  counts [5, 8, 11] law [np.float64(3.77), np.float64(6.15), np.float64(8.44)]
+PASS n=400 ||G'-Kt||_F<0.5, ||G'-K||_F<0.55  0.4763 0.5253
+PASS n=400 counts-law in [0,3]  counts [6, 10, 13] law [np.float64(4.91), np.float64(8.0), np.float64(10.99)]
+PASS n=1600 ||G'-Kt||_F<0.5, ||G'-K||_F<0.55  0.4778 0.5327
+PASS n=1600 counts-law in [0,3]  counts [7, 12, 16] law [np.float64(6.04), np.float64(9.85), np.float64(13.53)]
+PASS slope w_eta/pi at 1e-4 = 1.33490
+PASS circulant count at eta=1e-4, L=ln 400 = 7
+PASS MC r=0.01: E[Y^2 ^ 4] <= 1152 r (observed also <= r)  3.82e-03
+PASS MC r=0.01: P(K<2/(er)) <= e^(1/128)exp(-1/(256r)), P(K>2e/r) <= exp(-(e-1)^2/(576r))  0.000 0.000
+PASS MC r=0.05: E[Y^2 ^ 4] <= 1152 r (observed also <= r)  8.05e-03
+PASS MC r=0.05: P(K<2/(er)) <= e^(1/128)exp(-1/(256r)), P(K>2e/r) <= exp(-(e-1)^2/(576r))  0.000 0.000
+PASS MC r=0.2: E[Y^2 ^ 4] <= 1152 r (observed also <= r)  3.47e-02
+PASS MC r=0.2: P(K<2/(er)) <= e^(1/128)exp(-1/(256r)), P(K>2e/r) <= exp(-(e-1)^2/(576r))  0.000 0.000
+ALL PASS

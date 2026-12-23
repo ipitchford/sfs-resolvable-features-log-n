@@ -1,0 +1,6 @@
+n=10 max|exact-float|/max=6.07e-15 counts>1e-2,1e-4,1e-6 exact [3, 5, 6] float [3, 5, 6] lam1 1.284693 1.284693
+n=20 max|exact-float|/max=2.81e-15 counts>1e-2,1e-4,1e-6 exact [4, 6, 8] float [4, 6, 8] lam1 1.466444 1.466444
+n=40 max|exact-float|/max=8.86e-15 counts>1e-2,1e-4,1e-6 exact [4, 7, 9] float [4, 7, 9] lam1 1.592902 1.592902
+n=80 max|exact-float|/max=8.91e-14 counts>1e-2,1e-4,1e-6 exact [5, 8, 10] float [5, 8, 10] lam1 1.682591 1.682591
+n=160 max|exact-float|/max=5.94e-14 counts>1e-2,1e-4,1e-6 exact [5, 9, 12] float [5, 9, 12] lam1 1.747560 1.747560
+n=200 max|exact-float|/max=2.18e-13 counts>1e-2,1e-4,1e-6 exact [6, 9, 12] float [6, 9, 12] lam1 1.764587 1.764587

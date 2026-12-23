@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Gp}{\Gamma'_n}
+\newcommand{\Kt}{\widetilde K_n}
+
+\title{How many features of population history can a site-frequency spectrum resolve?\\[4pt]
+\large A logarithmic counting law for the log-time Fisher information}
+\author{Anonymous}
+\date{23 December 2026 {\small\(\cdot\) doi:\,\href{https://doi.org/10.5281/zenodo.25551231}{10.5281/zenodo.25551231} \(\cdot\) version 0.1.0-candidate}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The expected site-frequency spectrum (SFS) of $n$ sampled genomes is linearised around a constant population, with Poisson noise and perturbations of relative population size measured per unit of log-time. Let $N(\eta,n)$ be the number of eigenvalues above $\eta$ of the resulting Fisher information matrix $\Gp$. For every fixed $\eta\in(0,2)$ it is proved that
+\[
+N(\eta,n)=\frac{\omega_\eta}{\pi}\,\ln n+O\bigl((\ln n)^{2/3}\bigr),\qquad \frac{2\pi\omega_\eta}{\sinh(\pi\omega_\eta)}=\eta .
+\]
+For $\eta>2$, $N(\eta,n)$ is bounded. The proof rests on two exact facts. First, $\Gp$ is the Gram matrix of the expected lineage-occupation densities of the coalescent. Second, through Kingman's paintbox these densities take the form $\E[h_b(K(r))]$, where $K(r)$ is the block-counting process of Kingman's coalescent. Elementary concentration bounds for $K(r)$ then show that $\Gp$ lies within a Hilbert--Schmidt distance bounded uniformly in $n$ of the explicit matrix $2\sqrt{bb'}/(b+b')^2$. That matrix is a discretised truncated convolution on an interval of length $\ln n$ with symbol $2\pi\omega/\sinh(\pi\omega)$. A circulant comparison completes the count. Equivalently, the SFS behaves, up to a bounded perturbation, like a finite Laplace transform with dilation ratio $n$. The continuum counting law is classical: the symbol follows from the Mellin diagonalisation of McWhirter and Pike, and the count from the Szeg\H{o}-type theorem used by Bertero, Boccacci and Pike. What is new is the exact reduction of the SFS to it (the Fisher/Gram identity, the paintbox closed form and the uniform Hilbert--Schmidt comparison), and hence the theorem for the SFS with its constant. A stable double-precision assembly of $\Gp$ gives numerical confirmation up to $n=6400$. At $\eta=10^{-4}$ the law predicts $1.335$ resolvable features per unit of $\ln n$, about $0.93$ per doubling of the sample.
+\end{abstract}
+
+\section{Setting and result}
+
+\paragraph{Definitions.}
+Time is measured in coalescent units, with pair coalescence rate $1$. Write $a_m=m(m-1)/2$. Let $\nu(t)$ be the relative population size, and put $R(t)=\int_0^t ds/\nu(s)$ and $c_m=\int_0^\infty e^{-a_mR(t)}\,dt$. Let $\xi_b$ be the expected total length of branches subtending $b$ of the $n$ leaves, for $1\le b\le n-1$. Polanski and Kimmel \cite{PK2003} give a matrix $W_n$ such that $\xi=W_nc$ for every history; see also Proposition~1 of \cite{audit}. At constant size, $\xi_b=2/b$.
+
+Put
+\[
+\Gp=D^{-1/2}W_nG'W_n^{\mathsf T}D^{-1/2},\qquad G'_{mk}=\frac{1}{(a_m+a_k)^2},\qquad D=\mathrm{diag}(2/b),
+\]
+and $N(\eta,n)=\#\{\text{eigenvalues of }\Gp>\eta\}$.
+
+\paragraph{Statistical meaning.}
+Let $h\in C_c(\R)$ be a direction in log-time, put $H(r)=h(\ln r)\in C_c(0,\infty)$, and perturb the history as $\nu(t)=1+\varepsilon H(t)$. Let the SFS counts be independent Poisson variables with means $(\theta/2)\xi_b$. The Fisher information for $\varepsilon$ is then $(\theta/2)\|Th\|^2$, where $T:L^2(\R)\to\R^{n-1}$ satisfies $\Gp=TT^*$ (Lemma~\ref{lem:rep}). The nonzero eigenvalues of $T^*T$ are those of $\Gp$. A unit-norm log-time feature along a right singular function of $T$ with singular value $\sqrt\lambda$ is detected at $z$-score $z$ when $\lambda\ge\eta=2z^2/\theta$. With $S=\theta H_{n-1}$ expected segregating sites this is $\eta=2z^2H_{n-1}/S$.
+
+\paragraph{The kernel.}
+Let $k(\sigma)=\tfrac12\operatorname{sech}^2(\sigma/2)$. Then $\hat k(\omega)=\int k(\sigma)e^{-i\omega\sigma}d\sigma=2\pi\omega/\sinh(\pi\omega)=2|\Gamma(1+i\omega)|^2$. This function is even, has maximum $2$ at $\omega=0$, and is strictly decreasing in $|\omega|$. For $0<\eta<2$ let $\omega_\eta>0$ solve $\hat k(\omega_\eta)=\eta$. Put
+\[
+N_C(\eta,L)=\#\{m\in\Z:\hat k(2\pi m/L)>\eta\},
+\]
+which differs from $\omega_\eta L/\pi$ by at most $1$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $h$ such that, for all $n\ge2$, all $\delta>0$ and $L=\ln n$,
+\[
+N_C(\eta+\delta,L)-\frac{h^2}{\delta^2}\;\le\;N(\eta,n)\;\le\;N_C(\eta-\delta,L)+\frac{h^2}{\delta^2},
+\]
+with $N_C(\cdot,L)=0$ for arguments $\ge2$ and $N_C(\cdot,L)=\infty$ for arguments $\le 0$. Consequently:
+\begin{enumerate}
+\item Fix $\eta\in(0,2)$. Put $\delta_\eta=\min\{\eta/2,(2-\eta)/2\}$ and
+\[
+\mu_\eta=\min\bigl\{|\hat k'(\omega)|:\ \omega_{(\eta+2)/2}\le\omega\le\omega_{\eta/2}\bigr\}>0 .
+\]
+For every $n$ with $\ln n\ge 2\pi\mu_\eta h^2/\delta_\eta^3$,
+\[
+\Bigl|N(\eta,n)-\frac{\omega_\eta}{\pi}\ln n\Bigr|\le 1+\frac{3}{2^{2/3}}\,h^{2/3}\Bigl(\frac{\ln n}{\pi\mu_\eta}\Bigr)^{2/3}.
+\]
+In particular $N(\eta,n)=(\omega_\eta/\pi)\ln n+O_\eta((\ln n)^{2/3})$ for every fixed $\eta\in(0,2)$. The implied constant deteriorates as $\eta\uparrow2$, because $\delta_\eta\to0$ and $\mu_\eta\to0$ there.
+\item For $\eta>2$, $N(\eta,n)\le h^2/(\eta-2)^2$ for every $n$.
+\item As $\eta\to0$, $\pi\omega_\eta=\ln(1/\eta)+\ln\ln(1/\eta)+\ln 4+o(1)$, so the leading behaviour is $N\approx\pi^{-2}\ln(1/\eta)\ln n$.
+\item $\|\Gp-K_n\|_\HS\le C$ uniformly in $n$, where $K_n(b,b')=2\sqrt{bb'}/(b+b')^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$\eta$ & $10^{-2}$ & $10^{-4}$ & $10^{-6}$\\
+\midrule
+$\omega_\eta$ & 2.57226 & 4.19372 & 5.76064\\
+slope $\omega_\eta/\pi$ (per unit $\ln n$) & 0.81877 & 1.33490 & 1.83367\\
+per doubling of $n$ & 0.568 & 0.925 & 1.271\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proof}
+
+Throughout, $C$ and $c$ denote positive absolute constants whose values may change from line to line. $p(x)=\exp(-x-e^{-x})$ is the Gumbel density, and $\|\cdot\|$ is the $L^2$ norm.
+
+\subsection{Exact representations}
+
+\begin{lemma}[representation]\label{lem:rep}
+Let $M_b(r)$ be the number of lineages of the $n$-coalescent at time $r$ that subtend exactly $b$ leaves, and let $\varphi_b(r)=\E M_b(r)$. Then $\varphi_b(r)=\sum_mW_{bm}e^{-a_mr}$ and
+\[
+(\Gp)_{bb'}=\frac{\sqrt{bb'}}{2}\int_0^\infty\varphi_b(r)\varphi_{b'}(r)\,r\,dr .
+\]
+Hence $\Gp=TT^*$, where $T:L^2(\R,du)\to\R^{n-1}$ is defined by $(Th)_b=\langle F_b,h\rangle$, so that $T^*e_b=F_b$, and $F_b(u)=\sqrt{b/2}\,e^u\varphi_b(e^u)$. The Fisher information of the statistical model of Section~1 is $(\theta/2)\|Th\|^2$.
+\end{lemma}
+
+\begin{proof}
+Under the history $\nu$, the genealogy in real time $t$ is the constant-size coalescent observed at time $R(t)$. Hence
+\[
+\xi_b=\int_0^\infty\E M_b(R(t))\,dt=\int_0^\infty\varphi_b(r)\,\nu(t(r))\,dr,
+\]
+where $t(r)$ is the inverse of $R$ and $dt=\nu(t)\,dR$. Likewise $c_m=\int_0^\infty e^{-a_mr}\nu(t(r))\,dr$. Take $h\in C_c(\R)$, put $H(r)=h(\ln r)$, which lies in $C_c(0,\infty)$, and let $\nu_\varepsilon=1+\varepsilon H$ with $|\varepsilon|\,\|H\|_\infty<1/2$. Then $\nu_\varepsilon(t_\varepsilon(r))=1+\varepsilon H(t_\varepsilon(r))$, whose $\varepsilon$-derivative at $0$ is $H(r)$, and the integrands vanish outside a fixed compact subset of $(0,\infty)$ for all small $\varepsilon$. Dominated convergence therefore gives
+\[
+\partial_\varepsilon\xi_b\big|_0=\int_0^\infty\varphi_bH\,dr=\int_\R e^u\varphi_b(e^u)h(u)\,du,\qquad
+\partial_\varepsilon c_m\big|_0=\int_0^\infty e^{-a_mr}H\,dr .
+\]
+Since $\xi=W_nc$ for every history, $\int_0^\infty H\,(\varphi_b-\sum_mW_{bm}e^{-a_m\cdot})\,dr=0$ for every $H\in C_c(0,\infty)$. Both functions are continuous, so they are equal. The formula for $\Gp$ follows from $G'_{mk}=\int_0^\infty e^{-(a_m+a_k)r}r\,dr$ and $D^{-1/2}=\mathrm{diag}\sqrt{b/2}$: substituting $r=e^u$,
+\[
+\tfrac{\sqrt{bb'}}2\int_0^\infty\varphi_b\varphi_{b'}\,r\,dr=\int_\R F_bF_{b'}\,du=\langle T^*e_b,T^*e_{b'}\rangle .
+\]
+Finally, with Poisson means $\mu_b=(\theta/2)\xi_b$ and $\xi_b=2/b$ at $\varepsilon=0$, the Fisher information is $\sum_b(\partial_\varepsilon\mu_b)^2/\mu_b=(\theta/2)\sum_b(b/2)(\partial_\varepsilon\xi_b)^2=(\theta/2)\sum_b\langle F_b,h\rangle^2$.
+\end{proof}
+
+Let $K(r)$ be the number of blocks at time $r>0$ of Kingman's coalescent started from infinitely many lineages. Let $T_j\sim\mathrm{Exp}(a_j)$, $j\ge2$, be independent, and put $S_m=\sum_{j>m}T_j$, the time at which $m$ blocks remain. Then $\{K(r)>m\}=\{S_m>r\}$, $\E S_m=2/m$, and
+\[
+v_m:=\operatorname{Var}S_m=\sum_{j>m}a_j^{-2}\le 4/m^3 .
+\]
+For $m\ge2$ this follows from $\sum_{i\ge m}4i^{-4}\le4(m^{-4}+m^{-3}/3)$; for $m=1$, $v_1=4(\pi^2/3-3)<4$.
+
+\begin{lemma}[paintbox form]\label{lem:paint}
+Let
+\[
+h_b(k)=k(k-1)\frac{n!}{(n-b)!}\frac{\Gamma(n-b+k-1)}{\Gamma(n+k)}
+=\frac{k(k-1)}{n+k-1}\prod_{j=0}^{b-1}\frac{n-j}{n+k-2-j}.
+\]
+Then $\varphi_b(r)=\E[h_b(K(r))]$, and $h_b(1)=0$.
+\end{lemma}
+
+\begin{proof}
+The $n$-coalescent is the restriction of Kingman's coalescent to $\{1,\dots,n\}$. Given $K(r)=k$, the asymptotic block frequencies are uniform on the simplex \cite{Kingman1982}, so each frequency has the $\mathrm{Beta}(1,k-1)$ distribution. The $n$ labels fall into blocks independently, according to these frequencies (paintbox). Hence
+\[
+\E[M_b\mid K=k]=k(k-1)\binom nb\int_0^1x^b(1-x)^{n-b+k-2}dx=h_b(k).\qedhere
+\]
+\end{proof}
+
+\subsection{A model with explicit Gram matrix}
+
+Let $h^0_b(y)=(y^2/n)(1+y/n)^{-(b+1)}$, $F^0_b(u)=\sqrt{b/2}\,e^uh^0_b(2e^{-u})$, and $S_0^*e_b=F^0_b$.
+
+\begin{lemma}\label{lem:model}
+The Gram matrix of $(F^0_b)$ is $\Kt(b,b')=2\sqrt{bb'}/\bigl((b+b')(b+b'+1)\bigr)$. Moreover $\|\Kt\|\le2$, $\|K_n\|\le2$ and $\|K_n-\Kt\|_\HS^2\le\zeta(3)-1$.
+\end{lemma}
+
+\begin{proof}
+Substitute $y=2/r$, so that $r\,dr=4y^{-3}dy$:
+\[
+\langle F^0_b,F^0_{b'}\rangle=2\sqrt{bb'}\int_0^\infty z(1+z)^{-(b+b'+2)}dz=2\sqrt{bb'}\,B(2,b+b').
+\]
+For the norms, apply Schur's test with weights $b^{-1/2}$:
+\[
+\sum_{b'=1}^{n-1}\Kt(b,b')\,b'^{-1/2}=2\sqrt b\sum_{b'=1}^{n-1}\Bigl(\frac1{b+b'}-\frac1{b+b'+1}\Bigr)=2\sqrt b\Bigl(\frac1{b+1}-\frac1{b+n}\Bigr)\le 2b^{-1/2},
+\]
+and $\sum_{b'=1}^{n-1}K_n(b,b')b'^{-1/2}=2\sqrt b\sum_{b'}(b+b')^{-2}\le2\sqrt b\int_b^\infty x^{-2}dx=2b^{-1/2}$. Schur's test then gives $\|\Kt\|\le2$ and $\|K_n\|\le2$. For the last claim, $|K_n-\Kt|(b,b')=2\sqrt{bb'}/\bigl((b+b')^2(b+b'+1)\bigr)$. Group the pairs by $s=b+b'$: there are fewer than $s$ of them, each with $bb'\le s^2/4$, so the sum of squares is at most $\sum_{s\ge2}s^{-3}$.
+\end{proof}
+
+\subsection{Concentration of the block-counting process}
+
+\begin{lemma}[Chernoff bounds]\label{lem:chernoff}
+For every integer $m\ge1$ and every $t>0$,
+\[
+\Prob\bigl(S_m\ge 2/m+t\bigr)\le\exp\Bigl(-\min\Bigl\{\frac{m^3t^2}{16},\frac{m^2t}{8}\Bigr\}\Bigr),\qquad
+\Prob\bigl(S_m\le 2/m-t\bigr)\le\exp\Bigl(-\frac{m^3t^2}{8}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $T\sim\mathrm{Exp}(\lambda)$ and $u=\vartheta/\lambda$,
+\[
+\log\E e^{\vartheta(T-1/\lambda)}=-\log(1-u)-u=\sum_{k\ge2}\frac{u^k}{k}\le\frac{u^2}{2(1-u)}\le u^2\quad(0\le u\le\tfrac12),
+\]
+\[
+\log\E e^{-\vartheta(T-1/\lambda)}=u-\log(1+u)\le \frac{u^2}2\quad(u\ge0).
+\]
+Since $a_j\ge a_{m+1}$ for $j>m$, summing over $j>m$ gives $\log\E e^{\vartheta(S_m-2/m)}\le\vartheta^2v_m$ for $0\le\vartheta\le a_{m+1}/2$, and $\log\E e^{-\vartheta(S_m-2/m)}\le\vartheta^2v_m/2$ for $\vartheta\ge0$.
+
+\emph{Upper tail.} Markov's inequality gives $\Prob(S_m-2/m\ge t)\le\exp(-\vartheta t+\vartheta^2v_m)$ for $0\le\vartheta\le a_{m+1}/2$. If $t/(2v_m)\le a_{m+1}/2$, take $\vartheta=t/(2v_m)$; the bound is $\exp(-t^2/(4v_m))$. Otherwise take $\vartheta=a_{m+1}/2$; then $\vartheta v_m\le t/2$, and the bound is at most $\exp(-a_{m+1}t/4)$. Now use $v_m\le4/m^3$ and $a_{m+1}=m(m+1)/2\ge m^2/2$.
+
+\emph{Lower tail.} Take $\vartheta=t/v_m$ to get $\exp(-t^2/(2v_m))\le\exp(-m^3t^2/8)$.
+\end{proof}
+
+Write $Y_r=rK(r)/2-1$ and $G_r=\{|\ln(rK(r)/2)|\le1\}=\{2/(er)\le K(r)\le 2e/r\}$. Recall that $\{K(r)>m\}=\{S_m>r\}$ and $\{K(r)\le m\}=\{S_m\le r\}$ for every integer $m\ge1$, and that $K(r)\ge1$.
+
+\begin{lemma}[tails of $K(r)$]\label{lem:conc}
+Let $0<r\le1/2$.
+\begin{enumerate}
+\item[(a)] $\Prob(Y_r>x)\le\exp(-x^2/(576\,r))$ for $r\le x\le2$.
+\item[(b)] $\Prob(Y_r>x)\le\exp(-(1+x)/(64\,r))$ for $x\ge2$. Equivalently, $\Prob(K(r)>s)\le e^{-s/128}$ for $s\ge6/r$.
+\item[(c)] $\Prob(Y_r<-x)\le\exp(-x^2/(256\,r))$ for all $x>0$.
+\end{enumerate}
+Consequently:
+\begin{enumerate}
+\item[(C1)] $\E[Y_r^2\wedge4]\le1152\,r$ for every $r>0$; hence $\E[Y_r^2;G_r]\le1152\,r$ and $\Prob(G_r^c)\le2884\,r$.
+\item[(C2)] $\Prob(K(r)<2/(er))\le e^{1/128}\exp(-1/(256\,r))$ for every $r>0$.
+\item[(C3)] $\Prob(K(r)>2e/r)\le\exp(-(e-1)^2/(576\,r))$ for $0<r\le1/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} Put $s=2(1+x)/r$ and $M=\lfloor s\rfloor$. Since $K$ is an integer, $\{K>s\}=\{K>M\}=\{S_M>r\}$. Because $s\ge2/r\ge4$, $M\ge s-1\ge s/2$, so $M\ge 1/r$, and $M\le s\le6/r$. Moreover
+\[
+t:=r-\frac2M\ge r-\frac2{s-1}=r\,\frac{2x-r}{2+2x-r}\ge\frac{rx}{6},
+\]
+using $2x-r\ge x$ (as $x\ge r$) and $2+2x-r\le6$ (as $x\le2$). This is where the restriction $x\ge r$ enters: for smaller $x$ the floor can make $t$ negative. By Lemma~\ref{lem:chernoff}, $M^3t^2/16\ge r^{-3}(rx/6)^2/16=x^2/(576r)$ and $M^2t/8\ge r^{-2}(rx/6)/8=x/(48r)\ge x^2/(96r)$.
+
+\emph{(b)} With $s$, $M$ as in (a), now $x\ge2$, so $2+2x-r\le 3x$ and $2x-r\ge \tfrac32x$, whence $t\ge r/2$; also $M\ge s/2=(1+x)/r$. Then $M^3t^2/16\ge(1+x)^3/(64r)$ and $M^2t/8\ge(1+x)^2/(16r)$, and both are at least $(1+x)/(64r)$. The second form follows from $1+x=rs/2$.
+
+\emph{(c)} The event is empty for $x\ge1$. For $0<x<1$ put $s'=2(1-x)/r$. If $s'\le1$ the event $\{K<s'\}$ is empty. Otherwise let $m=\lceil s'\rceil-1\ge1$, the largest integer below $s'$; then $\{K<s'\}=\{S_m\le r\}$ and $t:=2/m-r>2/s'-r=rx/(1-x)\ge rx$. If $x\le1/2$, then $s'\ge1/r\ge2$, so $m\ge s'-1\ge s'/2\ge1/(2r)$, and Lemma~\ref{lem:chernoff} gives $\exp(-m^3t^2/8)\le\exp(-x^2/(64r))$. If $1/2<x<1$, monotonicity gives $\Prob(Y_r<-x)\le\Prob(Y_r<-1/2)\le\exp(-1/(256r))\le\exp(-x^2/(256r))$.
+
+\emph{(C1)} For $r>1/2$, $\E[Y_r^2\wedge4]\le4<1152r$. For $r\le1/2$ and $0<x\le2$, (a) and (c) give $\Prob(|Y_r|>x)\le2\exp(-x^2/(576r))$: for $x\ge r$ this is (a) plus (c), and for $x<r$ the right-hand side exceeds $1$ because $x^2<r^2\le r/2<576\,r\ln2$. Hence
+\[
+\E[Y_r^2\wedge4]=\int_0^2 2x\,\Prob(|Y_r|>x)\,dx\le\int_0^\infty4x\,e^{-x^2/(576r)}dx=1152\,r .
+\]
+On $G_r$, $-1+e^{-1}\le Y_r\le e-1<2$, so $Y_r^2=Y_r^2\wedge4$ there. On $G_r^c$, $|Y_r|\ge1-e^{-1}$, so Chebyshev's inequality gives $\Prob(G_r^c)\le1152\,r/(1-e^{-1})^2\le2884\,r$.
+
+\emph{(C2)} If $r>2/e$ the event is empty, because $K\ge1$. If $r\le1/2$, the event is $\{Y_r<-(1-e^{-1})\}$ and (c) with $x=1-e^{-1}>1/2$ gives $\exp(-1/(256r))$ (via the case $x>1/2$). If $1/2<r\le2/e$, the probability is at most $1\le e^{1/128}e^{-1/(256r)}$.
+
+\emph{(C3)} This is (a) with $x=e-1\in[r,2]$.
+\end{proof}
+
+\begin{lemma}[fourth moments]\label{lem:fourth}
+There are absolute constants $C,c>0$ such that
+\[
+\begin{aligned}
+\E\bigl[K(r)^4;\,K(r)>2e/r\bigr]&\le Cr^{-4}e^{-c/r}&&(0<r\le\tfrac12),\\
+\E\bigl[K(r)^4;\,K(r)\ge2\bigr]&\le Ce^{-r/4}&&(r>\tfrac12).
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+For $r\le1/2$ and $y\ge0$, $\E[K^4;K>y]=y^4\Prob(K>y)+\int_y^\infty4s^3\Prob(K>s)\,ds$. Split at $y_1=6/r$:
+\[
+\E[K^4;K>2e/r]\le y_1^4\,\Prob(K>2e/r)+y_1^4\,\Prob(K>y_1)+\int_{y_1}^\infty4s^3e^{-s/128}ds,
+\]
+using Lemma~\ref{lem:conc}(b) for $s\ge y_1$. By (C3) the first term is at most $6^4r^{-4}e^{-(e-1)^2/(576r)}$, the second at most $6^4r^{-4}e^{-3/(64r)}$, and the integral is at most $C(1+y_1^3)e^{-y_1/128}\le Cr^{-3}e^{-3/(64r)}$.
+
+For $r>1/2$, $K(r)\le K(1/2)$ because $K$ is non-increasing. By Lemma~\ref{lem:conc}(b) with $r=1/2$, $\Prob(K(1/2)>s)\le e^{-s/128}$ for $s\ge12$, so $\E[K(1/2)^8]<\infty$. Also $\{K(r)\ge2\}=\{S_1>r\}$, and $\E e^{S_1/2}=\prod_{j\ge2}(1-1/(2a_j))^{-1}=\prod_{j\ge2}(1-\tfrac1{j(j-1)})^{-1}<\infty$, since $\sum_j 1/(j(j-1))<\infty$ and each factor is finite. Hence $\Prob(S_1>r)\le\E e^{S_1/2}\,e^{-r/2}$, and the Cauchy--Schwarz inequality gives
+\[
+\E[K(r)^4;K(r)\ge2]\le\E[K(1/2)^8]^{1/2}\,\Prob(S_1>r)^{1/2}\le Ce^{-r/4}.\qedhere
+\]
+\end{proof}
+
+\subsection{The Hilbert--Schmidt lemma}
+
+Two elementary facts about sums are used repeatedly.
+
+\begin{lemma}[sums and integrals]\label{lem:sums}
+\begin{enumerate}
+\item[(i)] If $f:[0,\infty)\to[0,\infty)$ is non-decreasing on $[0,x_*]$ and non-increasing on $[x_*,\infty)$, then for every $n\ge1$, $\sum_{k\ge1}f(k/n)\le n\int_0^\infty f(x)\,dx+\max f$.
+\item[(ii)] For $p\ge0$ and $\beta>p+1$, $f(x)=x^p(1+x)^{-\beta}$ is of this form, $\int_0^\infty f=B(p+1,\beta-p-1)$, and $\max f\le (p/(\beta-p))^p$, with the convention $0^0=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $k_0$ be the largest integer with $k_0/n\le x_*$ ($k_0=0$ if there is none). For $1\le k<k_0$, $f$ is non-decreasing on $[k/n,(k+1)/n]$, so $f(k/n)\le n\int_{k/n}^{(k+1)/n}f$. For $k\ge k_0+2$, $f$ is non-increasing on $[(k-1)/n,k/n]$, so $f(k/n)\le n\int_{(k-1)/n}^{k/n}f$. For the two remaining terms $k_0$ and $k_0+1$ (only the latter if $k_0=0$), unimodality gives $f\ge\min\{f(k_0/n),f((k_0+1)/n)\}$ on $[k_0/n,(k_0+1)/n]$, so the smaller of the two terms is at most $n\int_{k_0/n}^{(k_0+1)/n}f$ and the larger is at most $\max f$. The intervals used are disjoint, which proves the claim. (ii) is the beta integral and the calculus of $\log f$; $f$ is maximal at $x_*=p/(\beta-p)$, where $f\le x_*^p$.
+\end{proof}
+
+\begin{proposition}\label{prop:hs}
+$\sum_{b=1}^{n-1}\|F_b-F^0_b\|^2\le C$ for all $n$. Hence $\|T-S_0\|_\HS\le C$, $\|T\|\le\sqrt2+C$, and
+\[
+\|\Gp-\Kt\|_\HS\le\|T-S_0\|_\HS\,(\|T\|+\|S_0\|)\le C .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $h^{0\flat}_b$ equal $h^0_b$ on integers $k\ge2$ and $0$ at $k=1$, and put $F^1_b(u)=\sqrt{b/2}\,r\,\E[h^{0\flat}_b(K(r))]$ with $r=e^u$. Since $\|F_b-F^0_b\|^2\le2\|F_b-F^1_b\|^2+2\|F^1_b-F^0_b\|^2$, it suffices to bound the two sums separately.
+
+\emph{Part 1: $F-F^1$.} With $du=dr/r$, Jensen's inequality and Tonelli's theorem give
+\[
+\|F_b-F^1_b\|^2=\frac b2\int_0^\infty r\bigl(\E[(h_b-h^{0\flat}_b)(K(r))]\bigr)^2dr\le\frac b2\sum_{k\ge2}\bigl(h_b(k)-h^0_b(k)\bigr)^2w_k,
+\]
+where the term $k=1$ vanishes because $h_b(1)=h^{0\flat}_b(1)=0$, and
+\[
+w_k=\int_0^\infty\Prob(K(r)=k)\,r\,dr=\E\int_{S_k}^{S_k+T_k}r\,dr=\E\bigl[S_kT_k+T_k^2/2\bigr]=\frac{4}{k(k-1)^2}\le\frac{16}{k^3}.
+\]
+
+\emph{Case $b\le n/2$.} Since $h^0_b(k)=k^2n^b/(n+k)^{b+1}$,
+\[
+\rho:=\frac{h_b(k)}{h^0_b(k)}=\frac{k-1}{k}\cdot\frac{n+k}{n+k-1}\cdot\prod_{j=0}^{b-1}q_j,\qquad q_j=\frac{1-j/n}{1-(j+2)/(n+k)} .
+\]
+For $j\le b-1<n/2$ and $k\ge2$, both $j/n$ and $(j+2)/(n+k)$ lie in $[0,\frac12]$, where $|\ln(1-x)-\ln(1-y)|\le2|x-y|$. As $\frac{j+2}{n+k}-\frac jn=\frac{2n-jk}{n(n+k)}$, we get $\ln q_j\le\frac{4}{n+k}$ and $|\ln q_j|\le\frac4n+\frac{2jk}{n^2}$. Summing over $j<b$, and using $\ln\frac{k-1}k\le0$, $|\ln\frac{k-1}{k}|\le\frac2k$ and $0\le\ln\frac{n+k}{n+k-1}\le\frac1n\le\frac bn$,
+\[
+\ln\rho\le\frac{4b}{n+k}+1\le3,\qquad|\ln\rho|\le\Lambda:=\frac2k+\frac{5b}n+\frac{kb^2}{n^2}.
+\]
+Hence $|\rho-1|\le e^3\min(1,\Lambda)$: if $\rho\ge1$, $\rho-1\le e^{\ln\rho}\ln\rho$ and $\rho-1\le e^3$; if $\rho<1$, $1-\rho\le\min(1,|\ln\rho|)$. Using $h^0_b(k)^2w_k\le16(k/n^2)(1+k/n)^{-2b-2}$ and $\min(1,\Lambda)^2\le3\bigl[(2/k)^2+(5b/n)^2+\min(1,kb^2/n^2)^2\bigr]$,
+\[
+\|F_b-F^1_b\|^2\le 24e^6\,b\sum_{k\ge2}\Bigl[\frac4{k^2}+\frac{25b^2}{n^2}+\min\Bigl(1,\frac{kb^2}{n^2}\Bigr)^2\Bigr]\frac{k}{n^2}\Bigl(1+\frac kn\Bigr)^{-2b-2}.
+\]
+Write $g_b(x)=(1+x)^{-2b-2}$, which is decreasing, so that $\sum_{k\ge1}g_b(k/n)\le n\int_0^\infty g_b=n/(2b+1)$ by Lemma~\ref{lem:sums}. We bound the three terms, omitting the common factor $24e^6$.
+\begin{itemize}
+\item \emph{First term.} $\frac{4b}{n^2}\sum_{k\ge2}\frac1kg_b(k/n)$. For $k\le n/b$ use $g_b\le1$, giving at most $\sum_{k\le n/b}1/k\le1+\ln(n/b)$; for $k>n/b$ use $1/k<b/n$, giving at most $(b/n)\cdot n/(2b+1)\le1/2$. So the term is at most $\frac{4b}{n^2}(2+\ln\frac nb)=\frac4n\,\psi(b/n)$ with $\psi(x)=x(2-\ln x)$, which is increasing on $(0,1]$. Hence its sum over $b\le n$ is at most $4\bigl(\int_0^1\psi+\psi(1)/n\bigr)\le4(5/4+2)=13$.
+\item \emph{Second term.} $\frac{25b^3}{n^3}\sum_k\frac kn\,g_b(k/n)\le\frac{25b^3}{n^3}\Bigl[n\,B(2,2b)+\frac1{2b+1}\Bigr]\le\frac{25b^3}{n^3}\Bigl[\frac n{4b^2}+\frac1{2b}\Bigr]$ by Lemma~\ref{lem:sums}(ii). Since $\sum_{b\le n/2}b\le n^2/4$ and $\sum_{b\le n/2}b^2\le n^3/6$, its sum over $b\le n/2$ is at most $25(\frac1{16}+\frac1{12})$.
+\item \emph{Third term, $b=1$.} Use $\min(1,\cdot)\le1$: $\frac1n\sum_k\frac kn(1+\frac kn)^{-4}\le B(2,2)+\frac1{3n}\le\frac12$.
+\item \emph{Third term, $b\ge2$.} Use $\min(1,a)^2\le a$: the term is at most $\frac{b^3}{n^2}\sum_k\bigl(\frac kn\bigr)^2g_b(k/n)\le\frac{b^3}{n^2}\bigl[n\,B(3,2b-1)+b^{-2}\bigr]$. Since $(2b-1)(2b)(2b+1)\ge6b^3$ for $b\ge2$, $B(3,2b-1)\le1/(3b^3)$, and the term is at most $\frac1{3n}+\frac b{n^2}$. Its sum over $2\le b\le n/2$ is at most $\frac16+\frac14$.
+\end{itemize}
+
+\emph{Case $b>n/2$.} Here $b\ge2$ (because $b\le n-1$). Each factor $(n-j)/(n-j+k-2)=(1+(k-2)/(n-j))^{-1}$ is at most $(1+(k-2)/n)^{-1}$, and $k(k-1)/(n+k-1)\le k^2/n$, so $h_b(k)\le(k^2/n)(1+(k-2)/n)^{-b}$. Also $h^0_b(k)\le(k^2/n)(1+(k-2)/n)^{-b}$. Using $(h_b-h^0_b)^2\le2h_b^2+2(h^0_b)^2$ and $w_k\le16/k^3$, and substituting $k=i+2$,
+\[
+\|F_b-F^1_b\|^2\le32\,b\sum_{i\ge0}\frac{i+2}{n^2}\Bigl(1+\frac in\Bigr)^{-2b}
+\le32\,b\Bigl[\frac1n\sum_{i\ge1}\frac in\Bigl(1+\frac in\Bigr)^{-2b}+\frac2{n^2}\sum_{i\ge0}\Bigl(1+\frac in\Bigr)^{-2b}\Bigr].
+\]
+By Lemma~\ref{lem:sums}, the first sum is at most $n\,B(2,2b-2)+\frac1{2b-1}$ and the second at most $1+\frac n{2b-1}$. With $(2b-2)(2b-1)\ge b^2$ and $2b-1\ge b$ for $b\ge2$,
+\[
+\|F_b-F^1_b\|^2\le32\Bigl[\frac1b+\frac1n+\frac2{n^2}b+\frac2n\Bigr],
+\]
+and the sum over $n/2<b\le n-1$ is at most $32\,[\ln2+2/n+1+3/2]\le C$, since $\sum_{n/2<b<n}1/b\le\ln2+2/n$.
+
+\emph{Part 2: $F^1-F^0$.} By Jensen's inequality, with $y=2/r$,
+\[
+\|F^1_b-F^0_b\|^2\le\frac b2\int_0^\infty\E\bigl[D_r^2\bigr]\,r\,dr,\qquad D_r=h^{0\flat}_b(K(r))-h^0_b(y).
+\]
+For $z>0$, $z\,(h^0_b)'(z)=h^0_b(z)\bigl(2-(b+1)\tfrac{z/n}{1+z/n}\bigr)$, so $|z(h^0_b)'(z)|\le h^0_b(z)(2+(b+1)z/n)$. For $z\in[y/e,ey]$ this is at most
+\[
+\widetilde E_b(y)=\frac{e^2y^2}{n}\Bigl(1+\frac{y}{en}\Bigr)^{-(b+1)}\Bigl(2+\frac{e(b+1)y}{n}\Bigr),
+\]
+and $h^0_b(y)\le\widetilde E_b(y)$. Bound $\E[D_r^2]$ on three events.
+\begin{itemize}
+\item \emph{On $G_r\cap\{K\ge2\}$}, $K/y=1+Y_r\in[e^{-1},e]$. Writing $h^0_b(K)-h^0_b(y)=\int_{\ln y}^{\ln K}\frac{d}{ds}h^0_b(e^s)\,ds$ gives $|D_r|\le|\ln(1+Y_r)|\,\widetilde E_b(y)\le e|Y_r|\,\widetilde E_b(y)$, since $|\ln x|\le e|x-1|$ for $x\ge e^{-1}$. By (C1) the contribution is at most $1152e^2\,r\,\widetilde E_b(y)^2$.
+\item \emph{On $\{K=1\}$}, $D_r^2=h^0_b(y)^2\le\widetilde E_b(y)^2$, and $\Prob(K(r)=1)=\Prob(S_1\le r)\le\Prob(T_2\le r)\le r$.
+\item \emph{On $G_r^c\cap\{K\ge2\}$}, $D_r^2\le2h^0_b(y)^2+2h^0_b(K)^2$. The first part contributes at most $2\cdot2884\,r\,\widetilde E_b(y)^2$ by (C1). For the second, $h^0_b(K)^2\le K^4/n^2$. On $\{2\le K<2/(er)\}$ (empty unless $r<1/e$), $K^4\le16e^{-4}r^{-4}$, and (C2) bounds the probability; on $\{K>2e/r\}$ use Lemma~\ref{lem:fourth} for $r\le1/2$, and for $r>1/2$ bound $\E[K^4;K\ge2]$ by the same lemma.
+\end{itemize}
+Altogether $\E[D_r^2]\le C\,r\,\widetilde E_b(2/r)^2+Cn^{-2}Q(r)$, where $Q(r)=r^{-4}e^{-c/r}$ for $r\le1/2$ and $Q(r)=e^{-r/4}$ for $r>1/2$; in particular $\int_0^\infty Q(r)\,r\,dr<\infty$. Substituting $y=2/r$ (so $r^2dr=8y^{-4}dy$) and then $z=y/(en)$,
+\[
+\frac b2\int_0^\infty r\,\widetilde E_b(2/r)^2\,r\,dr=\frac{4e^5b}{n}\int_0^\infty(1+z)^{-2b-2}\bigl(2+e^2(b+1)z\bigr)^2dz .
+\]
+The integral is at most $2\int(1+z)^{-2b-2}\bigl(4+e^4(b+1)^2z^2\bigr)dz=\frac8{2b+1}+2e^4(b+1)^2B(3,2b-1)\le\frac{4+4e^4}b$, because $(b+1)^2B(3,2b-1)=\frac{2(b+1)^2}{(2b-1)\,2b\,(2b+1)}\le\frac{2(2b)^2}{b\cdot2b\cdot2b}=\frac2b$. So this part contributes at most $C/n$ per $b$, and the tail part at most $Cb/n^2$ per $b$. Summing over $b\le n-1$ gives a bound $C$.
+
+\emph{Conclusion.} The Hilbert--Schmidt norm of $T^*-S_0^*:e_b\mapsto F_b-F^0_b$ satisfies $\|T-S_0\|_\HS^2=\sum_b\|F_b-F^0_b\|^2\le C$. By Lemma~\ref{lem:model}, $\|S_0\|^2=\|\Kt\|\le2$, so $\|T\|\le\|S_0\|+\|T-S_0\|\le\sqrt2+C$. Finally $\Gp-\Kt=TT^*-S_0S_0^*=T(T-S_0)^*+(T-S_0)S_0^*$, whence the product bound.
+\end{proof}
+
+\subsection{From the matrix to a circulant}
+
+Let $L=\ln n$ and $I_b=[\ln b,\ln(b+1))$ for $1\le b\le n-1$; these intervals partition $[0,L)$, and $|I_b|=\ln(1+1/b)\in[\frac1b-\frac1{2b^2},\frac1b]$. Let $J:\R^{n-1}\to L^2(0,L)$, $Je_b=|I_b|^{-1/2}\chi_{I_b}$, an isometry onto the step functions $V_n$, and let $\Pi=JJ^*$ be the orthogonal projection onto $V_n$. Define
+\[
+S_c:L^2(0,L)\to L^2(\R),\qquad S_cf(u)=\sqrt2\int_0^Lp(u-s)f(s)\,ds,
+\]
+and $A_L=S_c^*S_c$ on $L^2(0,L)$. Its kernel is $2\int_\R p(u-s)p(u-s')\,du=k(s-s')$, because $2\int_\R p(x)p(x+\sigma)dx=\frac12\operatorname{sech}^2(\sigma/2)$. Thus $A_L$ is the truncated convolution on $[0,L]$ with kernel $k$, and $\|S_c\|^2=\|A_L\|\le\sup\hat k=2$.
+
+\begin{lemma}\label{lem:disc}
+\begin{enumerate}
+\item[(a)] $K_n$ is the Gram matrix of $\Phi_b=\sqrt{2/b}\,p(\cdot-\ln b)\in L^2(\R)$.
+\item[(b)] $\|S_cJe_b-\Phi_b\|\le Cb^{-3/2}$, hence $\|J^*A_LJ-K_n\|_\HS\le C$.
+\item[(c)] $\|A_L-\Pi A_L\Pi\|_\HS\le C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\langle\Phi_b,\Phi_{b'}\rangle=\frac2{\sqrt{bb'}}\cdot\frac12k(\ln(b/b'))=\frac1{\sqrt{bb'}}\cdot\frac{2bb'}{(b+b')^2}=K_n(b,b')$, using $\operatorname{sech}^2(\frac12\ln x)=4x/(1+x)^2$.
+
+(b) Write
+\[
+S_cJe_b-\Phi_b=\sqrt2\,|I_b|^{-1/2}\int_{I_b}\bigl(p(\cdot-s)-p(\cdot-\ln b)\bigr)ds+\sqrt2\,p(\cdot-\ln b)\bigl(|I_b|^{1/2}-b^{-1/2}\bigr).
+\]
+Since $\|p(\cdot-s)-p(\cdot-s_0)\|\le|s-s_0|\,\|p'\|$, Minkowski's integral inequality bounds the first term by $\sqrt2\,\|p'\|\,|I_b|^{3/2}\le\sqrt2\|p'\|b^{-3/2}$. For the second, $\bigl||I_b|^{1/2}-b^{-1/2}\bigr|=\bigl|b^{-1}-|I_b|\bigr|/(|I_b|^{1/2}+b^{-1/2})\le\frac{1}{2b^2}\cdot b^{1/2}$, so it is at most $\frac{\sqrt2}{2}\|p\|\,b^{-3/2}$.
+
+Let $U=S_cJ$ and $V:e_b\mapsto\Phi_b$, both from $\R^{n-1}$ to $L^2(\R)$. Then $J^*A_LJ=U^*U$ and $K_n=V^*V$, so
+\[
+J^*A_LJ-K_n=U^*(U-V)+(U-V)^*V,\qquad\|J^*A_LJ-K_n\|_\HS\le(\|U\|+\|V\|)\,\|U-V\|_\HS,
+\]
+with $\|U\|\le\|S_c\|\le\sqrt2$, $\|V\|^2=\|K_n\|\le2$ and $\|U-V\|_\HS^2=\sum_b\|S_cJe_b-\Phi_b\|^2\le C\zeta(3)$.
+
+(c) $S_c(I-\Pi)$ is the integral operator with kernel $\kappa(u,s)-\bar\kappa(u,s)$, where $\kappa(u,s)=\sqrt2p(u-s)$ and $\bar\kappa(u,\cdot)$ is the average of $\kappa(u,\cdot)$ over the interval $I_b$ containing $s$. The Poincar\'e inequality $\int_I|g-\bar g|^2\le|I|^2\int_I|g'|^2$ on each $I_b$ gives
+\[
+\|S_c(I-\Pi)\|_\HS^2\le2\sum_b|I_b|^2\int_\R\int_{I_b}|p'(u-s)|^2ds\,du=2\|p'\|^2\sum_b|I_b|^3\le2\zeta(3)\|p'\|^2 .
+\]
+Then $A_L-\Pi A_L\Pi=S_c^*S_c(I-\Pi)+(I-\Pi)S_c^*S_c\Pi$, so $\|A_L-\Pi A_L\Pi\|_\HS\le2\|S_c\|\,\|S_c(I-\Pi)\|_\HS\le C$.
+\end{proof}
+
+\begin{lemma}[circulant]\label{lem:circ}
+Let $C_L$ be the operator on $L^2(0,L)$ with kernel $k_L(s-s')$, where $k_L(\tau)=\sum_{j\in\Z}k(\tau+jL)$. Its eigenvalues are $\hat k(2\pi m/L)$, $m\in\Z$, and $\|A_L-C_L\|_\HS^2\le32$ for $L\ge\ln2$.
+\end{lemma}
+
+\begin{proof}
+$k_L$ is $L$-periodic, so $C_L$ is diagonal in the orthonormal basis $L^{-1/2}e^{2\pi ims/L}$, with eigenvalue $\int_0^Lk_L(\tau)e^{-2\pi im\tau/L}d\tau=\hat k(2\pi m/L)$. For $s,s'\in[0,L)$ the kernel of $A_L-C_L$ is $-\sum_{j\ne0}k(\tau+jL)$ with $\tau=s-s'\in(-L,L)$. Since $\frac12\operatorname{sech}^2(\sigma/2)=2/(e^{\sigma/2}+e^{-\sigma/2})^2\le2e^{-|\sigma|}$, for $0\le\tau<L$,
+\[
+\sum_{j\ne0}k(\tau+jL)\le2e^{-(L-\tau)}\sum_{i\ge0}e^{-iL}+2e^{-(L+\tau)}\sum_{i\ge0}e^{-iL}\le8e^{-(L-\tau)},
+\]
+because $\sum_{i\ge0}e^{-iL}\le2$ for $L\ge\ln2$; the case $\tau<0$ is symmetric. Hence
+\[
+\begin{aligned}
+\|A_L-C_L\|_\HS^2&=\int_{-L}^L(L-|\tau|)\Bigl(\sum_{j\ne0}k(\tau+jL)\Bigr)^2d\tau\\
+&\le2\int_0^L(L-\tau)\,64\,e^{-2(L-\tau)}d\tau\le128\int_0^\infty ve^{-2v}dv=32.
+\end{aligned}\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n\ge2$, $L=\ln n\ge\ln2$. Let $X_n=J\Gp J^*$ on $L^2(0,L)$; its nonzero eigenvalues are those of $\Gp$, so $N(\eta;X_n)=N(\eta,n)$ for $\eta>0$. Since $J(\cdot)J^*$ preserves Hilbert--Schmidt norms and $\Pi A_L\Pi=J(J^*A_LJ)J^*$,
+\[
+X_n-C_L=J(\Gp-\Kt)J^*+J(\Kt-K_n)J^*+J(K_n-J^*A_LJ)J^*+(\Pi A_L\Pi-A_L)+(A_L-C_L).
+\]
+By Proposition~\ref{prop:hs} and Lemmas~\ref{lem:model}, \ref{lem:disc} and~\ref{lem:circ}, every term has Hilbert--Schmidt norm bounded by an absolute constant, so $\|X_n-C_L\|_\HS\le h$.
+
+For compact self-adjoint $A,B$ and $s,t>0$, the Weyl inequality gives $N(s+t;A+B)\le N(s;A)+N(t;B)$, and $N(\delta;B)\le\|B\|_\HS^2/\delta^2$. With $A=C_L$, $B=X_n-C_L$, $s=\eta-\delta$, $t=\delta$ this is the upper bound; with $A=X_n$, $B=C_L-X_n$, $s=\eta$, $t=\delta$ it is the lower bound.
+
+\emph{Item 1.} $\hat k(2\pi m/L)>x$ if and only if $2\pi|m|/L<\omega_x$, so $N_C(x,L)=\#\{m:|m|<\omega_xL/(2\pi)\}\in(\omega_xL/\pi-1,\ \omega_xL/\pi+1]$. Let $0<\delta\le\delta_\eta$. Then $\eta/2\le\eta-\delta<\eta+\delta\le(\eta+2)/2<2$, so $\omega_{\eta\pm\delta}$ lie in $[\omega_{(\eta+2)/2},\omega_{\eta/2}]$, a compact subinterval of $(0,\infty)$ on which $\hat k'<0$ is continuous; hence $\mu_\eta>0$. By the mean value theorem applied to the inverse function, $|\omega_{\eta\pm\delta}-\omega_\eta|\le\delta/\mu_\eta$. The sandwich gives
+\[
+\Bigl|N(\eta,n)-\frac{\omega_\eta L}\pi\Bigr|\le1+a\delta+\frac{h^2}{\delta^2},\qquad a=\frac{L}{\pi\mu_\eta}.
+\]
+The right side is minimised at $\delta=(2h^2/a)^{1/3}$, with value $1+\frac3{2^{2/3}}h^{2/3}a^{2/3}$; this choice satisfies $\delta\le\delta_\eta$ exactly when $L\ge2\pi\mu_\eta h^2/\delta_\eta^3$.
+
+\emph{Item 2.} Since $\hat k\le2$ with equality only at $0$, $N(2;C_L)=0$. Taking $A=C_L$, $s=2$, $t=\eta-2$ gives $N(\eta,n)\le h^2/(\eta-2)^2$.
+
+\emph{Item 3.} With $y=\pi\omega$, $2\pi\omega/\sinh(\pi\omega)=4ye^{-y}/(1-e^{-2y})$, so $\eta\to0$ forces $y\to\infty$ with $y-\ln y-\ln4=\ln(1/\eta)+o(1)$, which inverts to the stated expansion.
+
+\emph{Item 4.} Combine Proposition~\ref{prop:hs} with $\|K_n-\Kt\|_\HS^2\le\zeta(3)-1$ from Lemma~\ref{lem:model}.
+\end{proof}
+
+\begin{remark}
+The constant $h$ is not evaluated. Numerically, $\|\Gp-\Kt\|_F$ is $0.478$ at $n=1600$ and $n=6400$, and $\|K_n-\Kt\|_F\to0.242$; the remaining links of the chain were not computed. These are finite-size observations; only boundedness is proved. The exponent $2/3$ is an artefact of Hilbert--Schmidt control. The numerics in Section~\ref{sec:num} show an error of order one, and an $O(1)$ error term would plausibly follow from trace-norm control of the edge terms, which is not attempted here.
+\end{remark}
+
+\section{What is classical and what is new}
+
+\paragraph{Classical.}
+The continuum counting law is classical.
+\begin{itemize}
+\item McWhirter and Pike \cite{MP1978} diagonalise first-kind integral equations with product kernels $K(xy)$ by the Mellin transform. Applied to the weighted Laplace kernel $\sqrt{2z}\,e^{-z}$, their analysis gives the continuum singular-value symbol $\sqrt2\,|\Gamma(1+i\omega)|$, whose square is $2\pi\omega/\sinh(\pi\omega)=\hat k(\omega)$.
+\item Bertero, Boccacci and Pike \cite{BBP1982}, Appendix~B, state a Szeg\H{o}-type theorem for truncated convolution operators (in the tradition of \cite{KMS1953}) and derive from it an eigenvalue count for the finite Laplace transform that grows in proportion to $\log\gamma$, where $\gamma$ is the dilation ratio. With $\gamma=n$ and the symbol above, this is the leading term $(\omega_\eta/\pi)\ln n$.
+\item Bertero and Gr\"unbaum \cite{BG1985} and Lederman and Rokhlin \cite{LR2015} study the singular system of the finite Laplace transform in detail. Landau and Widom \cite{LW1980} treat time--frequency limiting with a discontinuous symbol; their result is not the relevant one for the smooth symbol here.
+\end{itemize}
+The circulant comparison of Lemma~\ref{lem:circ} is a standard device, included to keep the proof self-contained and to give an explicit error rate.
+
+\paragraph{New.}
+What is new is the exact reduction of the SFS to this classical setting: the Fisher/Gram identity of Lemma~\ref{lem:rep}, the closed form of the lineage-occupation densities through Kingman's paintbox (Lemma~\ref{lem:paint}), and the comparison of $\Gp$ with $\Kt$ and $K_n$ in Hilbert--Schmidt norm, uniformly in $n$ (Proposition~\ref{prop:hs}). Hence the theorem holds for the SFS, with the constant $\omega_\eta/\pi$ and a quantitative $O_\eta((\ln n)^{2/3})$ error. No statement of this result was found in a documented search of OpenAlex, arXiv, Hexagon, Zenodo, GitHub and the population-genetics literature; that is not a claim of priority.
+
+\paragraph{Sources.}
+The descriptions of \cite{MP1978} and \cite{BBP1982} above rest on a reading of their full texts made during an AI-assisted adversarial review of this note. When the final draft was prepared, neither the publishers' copies nor the authors' copy of \cite{BBP1982} was retrievable from this environment, so these passages were not re-read for it.
+
+\paragraph{Relation to the population-genetics literature.}
+\begin{itemize}
+\item Terhorst and Song \cite{TS2015} give minimax lower bounds of order $1/\log s$ in the number of segregating sites $s$, with bounds independent of $n$; they do not count resolvable directions.
+\item Baharian and Gravel \cite{BaGr2018} compute Fisher information along single perturbation directions.
+\item Rosen, Bhaskar, Roch and Song \cite{RBRS2018} show that between $n/2$ and $2n-1$ epochs suffice to fit any expected SFS exactly. That is exact fitting, not noise-limited resolution.
+\item Bhaskar and Song \cite{BS2014} identify the SFS with Laplace-transform values at the lineage rates.
+\end{itemize}
+No earlier statement of a $\ln n$ law for resolvable features was found in the documented search.
+
+\paragraph{Relation to earlier releases.}
+\begin{itemize}
+\item The release \cite{audit} establishes identifiability fibres and exact non-identification results for finite expected spectra; Proposition~1 there ($\xi=W_nc$ with $W_n$ invertible) is used in Lemma~\ref{lem:rep}.
+\item The release \cite{ihm} proves a counting law for Cauchy-type matrices with thresholds that fall with matrix size, which gives a $(\log M)^2$ regime; its method served as a model, but its theorem does not cover the present fixed-threshold problem.
+\end{itemize}
+Neither release contains the present result.
+
+\section{Plain guide}
+
+A feature is taken as resolved at $z$-score $z$ when its eigenvalue exceeds $\eta=2z^2H_{n-1}/S$, where $S$ is the expected number of segregating sites; the table below uses $z=1$. Under the law, the number of resolvable log-time features is $(\omega_\eta/\pi)\ln n$, and they lie in a window from about $1/n$ to about $1$ coalescent unit.
+
+\emph{Worked example.} Take $n=1000$ and $S=10^4$. Then $H_{999}\approx7.485$, so $\eta\approx1.50\times10^{-3}$, $\omega_\eta/\pi\approx1.03$, and the law gives $7.1$ features. The exact count for $\Gp$ is $9$.
+
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+$n$ & $S=10^3$ & $10^4$ & $10^5$ & $10^6$\\
+\midrule
+20 & 2.6 [4] & 3.4 [5] & 4.1 [6] & 4.9 [7]\\
+100 & 3.8 [5] & 5.0 [7] & 6.1 [8] & 7.3 [9]\\
+1000 & 5.3 [7] & 7.1 [9] & 8.9 [11] & 10.7 [13]\\
+$10^4$ & 6.8 & 9.3 & 11.6 & 13.9\\
+$10^5$ & 8.2 & 11.3 & 14.3 & 17.2\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize Law $(\omega_\eta/\pi)\ln n$ at $z=1$; exact eigenvalue counts of $\Gp$ in brackets.
+\end{center}
+
+Rules of thumb:
+\begin{itemize}
+\item Doubling the sample adds about $\omega_\eta\ln2/\pi$ features, roughly one at practical noise levels.
+\item Each tenfold increase in $S$ adds about $(\ln10/\pi^2)\ln n$ features.
+\item In the range tested, exact counts exceed the leading law by about two.
+\end{itemize}
+The analysis is local: it concerns small changes around a constant population and does not address severe bottlenecks.
+
+\section{Numerics}\label{sec:num}
+
+Lemmas~\ref{lem:rep} and~\ref{lem:paint} give
+\[
+\Gp=\mathrm{diag}\sqrt{b/2}\;g\,X_1\,g^{\mathsf T}\,\mathrm{diag}\sqrt{b/2},
+\]
+where $g_{bk}=k\binom{n-b-1}{k-2}/\binom{n-1}{k-1}$ for the $n$-coalescent and $X_1=\int_0^\infty pp^{\mathsf T}r\,dr$, with $p(r)$ the law of the number of lineages. $X_0=\int pp^{\mathsf T}$ and $X_1$ solve triangular Lyapunov equations whose back-substitution involves only sums of positive terms, so the assembly is accurate in double precision.
+
+This assembly agrees with an exact multiprecision evaluation of the definition (working precision $2.2n+40$ digits) to a relative accuracy of $3.7\times10^{-13}$ or better at $n=10$, $20$, $40$, $80$, $160$, $200$ and $400$, with identical eigenvalue counts.
+
+\begin{center}
+\small
+\begin{tabular}{rcccccc}
+\toprule
+$n$ & $\ln n$ & counts & law & $\|\Gp-K_n\|_F$ & $\|\Gp-\Kt\|_F$ & $\lambda_1$\\
+\midrule
+10 & 2.30 & 3, 5, 6 & 1.89, 3.07, 4.22 & 0.343 & 0.401 & 1.285\\
+40 & 3.69 & 4, 7, 9 & 3.02, 4.92, 6.76 & 0.467 & 0.458 & 1.593\\
+160 & 5.08 & 5, 9, 12 & 4.16, 6.77, 9.31 & 0.513 & 0.473 & 1.748\\
+400 & 5.99 & 6, 10, 13 & 4.91, 8.00, 10.99 & 0.525 & 0.476 & 1.808\\
+1600 & 7.38 & 7, 12, 16 & 6.04, 9.85, 13.53 & 0.533 & 0.478 & 1.867\\
+6400 & 8.76 & 8, 14, 18 & 7.18, 11.70, 16.07 & 0.535 & 0.478 & 1.903\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Counts and law values are listed for $\eta=10^{-2}$, $10^{-4}$, $10^{-6}$ in that order. Across $2.3\le\ln n\le8.8$ the difference between count and law stays within $[0.8,2.8]$, with no trend. The Hilbert--Schmidt distances remain bounded and appear numerically to converge; Proposition~\ref{prop:hs} proves boundedness only. These computations are finite-size sanity checks, not evidence for any uniform statement beyond what is proved. The Part~1 sum of Proposition~\ref{prop:hs} was computed exactly: $0.367$, $0.559$, $0.584$ and $0.587$ at $n=10$, $10^2$, $10^3$ and $10^4$. A verification bundle reproduces every number.
+
+\section{Limitations}
+
+\begin{itemize}
+\item The absolute constant $h$ is proved to exist but is not evaluated.
+\item The error exponent $2/3$ is not believed to be sharp; the numerics suggest $O(1)$.
+\item The result concerns the linearisation at a constant population with Poisson noise and log-time $L^2$ geometry. Other metrics give other symbols; for example, the flat time metric uses $G_{mk}=1/(a_m+a_k)$.
+\item The implied constant in the $O_\eta((\ln n)^{2/3})$ term deteriorates as $\eta\uparrow2$; nothing is claimed at $\eta=2$.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{audit} Anonymous. \emph{What a finite expected spectrum can identify} (sfs-identifiability-audit). Evidence Press, 2026. doi:10.5281/zenodo.22029532.
+\bibitem{ihm} Anonymous. \emph{How fast do the singular values of the integrated Hausdorff moment operator decay?} Evidence Press, 2026. doi:10.5281/zenodo.24734348.
+\bibitem{BaGr2018} S. Baharian and S. Gravel. On the decidability of population size histories from finite allele frequency spectra. \emph{Theor. Popul. Biol.} 120 (2018) 42--51. doi:10.1016/j.tpb.2017.12.008.
+\bibitem{BBP1982} M. Bertero, P. Boccacci and E. R. Pike. On the recovery and resolution of exponential relaxation rates from experimental data: a singular-value analysis of the Laplace transform inversion in the presence of noise. \emph{Proc. R. Soc. Lond. A} 383 (1982) 15--29. doi:10.1098/rspa.1982.0117.
+\bibitem{BG1985} M. Bertero and F. A. Gr\"unbaum. Commuting differential operators for the finite Laplace transform. \emph{Inverse Problems} 1 (1985) 181--192. doi:10.1088/0266-5611/1/3/004.
+\bibitem{BS2014} A. Bhaskar and Y. S. Song. Descartes' rule of signs and the identifiability of population demographic models from genomic variation data. \emph{Ann. Statist.} 42 (2014) 2469--2493. arXiv:1309.5056. doi:10.1214/14-aos1264.
+\bibitem{KMS1953} M. Kac, W. L. Murdock and G. Szeg\H{o}. On the eigenvalues of certain Hermitian forms. \emph{J. Rational Mech. Anal.} 2 (1953) 767--800. doi:10.1512/iumj.1953.2.52034.
+\bibitem{Kingman1982} J. F. C. Kingman. The coalescent. \emph{Stochastic Process. Appl.} 13 (1982) 235--248. doi:10.1016/0304-4149(82)90011-4.
+\bibitem{LW1980} H. J. Landau and H. Widom. Eigenvalue distribution of time and frequency limiting. \emph{J. Math. Anal. Appl.} 77 (1980) 469--481. doi:10.1016/0022-247x(80)90241-3.
+\bibitem{LR2015} R. R. Lederman and V. Rokhlin. On the analytical and numerical properties of the truncated Laplace transform I. \emph{SIAM J. Numer. Anal.} 53 (2015) 1214--1235. doi:10.1137/140990681.
+\bibitem{MP1978} J. G. McWhirter and E. R. Pike. On the numerical inversion of the Laplace transform and similar Fredholm integral equations of the first kind. \emph{J. Phys. A} 11 (1978) 1729--1745. doi:10.1088/0305-4470/11/9/007.
+\bibitem{PK2003} A. Polanski and M. Kimmel. New explicit expressions for relative frequencies of single-nucleotide polymorphisms with application to statistical inference on population growth. \emph{Genetics} 165 (2003) 427--436. doi:10.1093/genetics/165.1.427.
+\bibitem{RBRS2018} Z. Rosen, A. Bhaskar, S. Roch and Y. S. Song. Geometry of the sample frequency spectrum and the perils of demographic inference. \emph{Genetics} 210 (2018) 665--682. doi:10.1534/genetics.118.300733.
+\bibitem{TS2015} J. Terhorst and Y. S. Song. Fundamental limits on the accuracy of demographic inference based on the sample frequency spectrum. \emph{Proc. Natl. Acad. Sci. USA} 112 (2015) 7677--7682. doi:10.1073/pnas.1503717112.
+\end{thebibliography}
+\end{document}

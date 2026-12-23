@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "How many features of population history can a site-frequency spectrum resolve? A logarithmic counting law for the log-time Fisher information"
+abstract: "Unrefereed research candidate. The site-frequency spectrum (SFS) of n sampled genomes is a standard summary for inferring the history of population size. Linearise its expectation around a constant population, with Poisson noise and perturbations of relative population size measured per unit of log-time, and let N(eta, n) count the eigenvalues of the resulting Fisher information matrix above a noise threshold eta: the number of history features the data can resolve at that precision. Theorem 1: for every fixed eta in (0, 2), N(eta, n) = (omega_eta/pi) ln n + O((ln n)^(2/3)), where omega_eta solves 2 pi omega / sinh(pi omega) = eta; for eta > 2, N(eta, n) is bounded. The implied constant deteriorates as eta approaches 2. The proof rests on two exact facts: the Fisher matrix is the Gram matrix of the expected lineage-occupation densities of the coalescent, and through Kingman's paintbox these densities take the form E[h_b(K(r))]. Concentration bounds for the block-counting process then place the Fisher matrix within a Hilbert-Schmidt distance, bounded uniformly in n, of the explicit matrix 2 sqrt(b b')/(b + b')^2, a discretised truncated convolution on an interval of length ln n with symbol 2 pi omega / sinh(pi omega). Slopes: 0.819, 1.335 and 1.834 resolvable features per unit of ln n at eta = 1e-2, 1e-4 and 1e-6; at eta = 1e-4 about 0.93 features per doubling of the sample. A stable double-precision assembly, validated against exact multiprecision arithmetic up to n = 400, gives eigenvalue counts up to n = 6400 that exceed the leading term by between 0.8 and 2.8. The result concerns the linearisation at a constant population with Poisson noise and the log-time L2 geometry. The absolute constant of the error term is proved to exist but is not evaluated; the exponent 2/3 is not believed to be sharp (the numerics suggest an error of order one); nothing is claimed at eta = 2. Every computation is a finite-size sanity check, not evidence for a uniform statement. Written with AI assistance and checked internally, including an adversarial review by a separate AI model (correct with fixable gaps; all fixes applied). Not peer reviewed; not formalised. The verification bundle reproduces every number in the paper."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25551231"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25551231"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25551230"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/sfs-resolvable-features-log-n"
+url: "https://evidencepress.org/releases/sfs-resolvable-features-log-n/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "site frequency spectrum"
+  - "population genetics"
+  - "demographic inference"
+  - "Fisher information"
+  - "Kingman coalescent"
+  - "Laplace transform"
+  - "Szego theorem"
+  - "eigenvalue counting"
+  - "identifiability"
+preferred-citation:
+  type: article
+  title: "How many features of population history can a site-frequency spectrum resolve? A logarithmic counting law for the log-time Fisher information"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25551231"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

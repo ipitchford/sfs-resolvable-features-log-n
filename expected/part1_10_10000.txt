@@ -1,0 +1,4 @@
+n=10 Part1 sum_b E1_b = 0.36655   max_b |(b/2) int phi_b - 1| = 5.0e-03 (k-truncation)
+n=100 Part1 sum_b E1_b = 0.55941   max_b |(b/2) int phi_b - 1| = 5.0e-03 (k-truncation)
+n=1000 Part1 sum_b E1_b = 0.58429   max_b |(b/2) int phi_b - 1| = 5.0e-03 (k-truncation)
+n=10000 Part1 sum_b E1_b = 0.58685   max_b |(b/2) int phi_b - 1| = 5.0e-03 (k-truncation)

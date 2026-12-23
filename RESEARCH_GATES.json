@@ -1,0 +1,174 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 23 December 2026 for 0.1.0-candidate from the paper and the prior-art sweep of 23 December 2026. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1: for fixed eta in (0, 2), the number of eigenvalues above eta of the log-time Fisher matrix of the expected SFS is (omega_eta/pi) ln n + O((ln n)^(2/3)), with 2 pi omega_eta / sinh(pi omega_eta) = eta; bounded for eta > 2",
+   "unit": "statement",
+   "paperLocation": "Section 1, Theorem 1; proof in Section 2",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "prior-art sweep of 23 December 2026 (about 00:00-00:50 GMT): OpenAlex API searches, arXiv, Hexagon, Zenodo, GitHub repository search and the web; classical inverse-problems literature checked during an AI-assisted adversarial review",
+     "query": "site frequency spectrum Fisher information eigenvalues; resolvable features sample size; SFS identifiability log n; demographic inference resolution limits; finite Laplace transform population genetics"
+    },
+    {
+     "date": "2026-12-23",
+     "corpus": "Evidence Press catalogue (feed.json), 23 December 2026",
+     "query": "site frequency spectrum; identifiability; Hausdorff moment; Fisher"
+    }
+   ],
+   "closestPriorWork": "Bertero-Boccacci-Pike 1982, Appendix B (Szego-type count for the finite Laplace transform, proportional to log of the dilation ratio); McWhirter-Pike 1978 (Mellin symbol); Terhorst-Song 2015 (minimax 1/log s bounds independent of n)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the continuum counting law is classical and credited; new is its transfer to the SFS with the constant; no statement of a ln n law for resolvable SFS features, or of the reduction of the SFS Fisher matrix to the finite Laplace transform, was found in the dated sweep (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Lemmas 2-3: the Fisher matrix is the Gram matrix of the expected lineage-occupation densities, which equal E[h_b(K(r))] through Kingman's paintbox",
+   "unit": "proof",
+   "paperLocation": "Section 2.1, Lemmas 2 and 3",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "prior-art sweep of 23 December 2026 (about 00:00-00:50 GMT): OpenAlex API searches, arXiv, Hexagon, Zenodo, GitHub repository search and the web; classical inverse-problems literature checked during an AI-assisted adversarial review",
+     "query": "lineage occupation density coalescent; Polanski Kimmel Fisher; Kingman paintbox site frequency spectrum"
+    }
+   ],
+   "closestPriorWork": "Polanski-Kimmel 2003 (the matrix W_n); Kingman 1982 (paintbox); Bhaskar-Song 2014 (SFS as Laplace-transform values at lineage rates)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no statement of a ln n law for resolvable SFS features, or of the reduction of the SFS Fisher matrix to the finite Laplace transform, was found in the dated sweep (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Proposition 9: the Fisher matrix lies within a Hilbert-Schmidt distance, bounded uniformly in n, of 2 sqrt(b b')/(b + b')^2",
+   "unit": "proof",
+   "paperLocation": "Sections 2.2-2.4, Lemmas 4-8 and Proposition 9",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "prior-art sweep of 23 December 2026 (about 00:00-00:50 GMT): OpenAlex API searches, arXiv, Hexagon, Zenodo, GitHub repository search and the web; classical inverse-problems literature checked during an AI-assisted adversarial review",
+     "query": "block counting process Kingman concentration; Kingman coalescent number of lineages small times bounds"
+    }
+   ],
+   "closestPriorWork": "standard concentration of Kingman's block-counting process near 2/r; the comparison itself was not found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no statement of a ln n law for resolvable SFS features, or of the reduction of the SFS Fisher matrix to the finite Laplace transform, was found in the dated sweep (a negative search of limited scope is not proof of novelty); no priority claim"
+  },
+  {
+   "claim": "Method: reduce a population-genetic Fisher matrix to a truncated convolution in log-time and count eigenvalues by a circulant comparison",
+   "unit": "method",
+   "paperLocation": "Sections 2.5 and 3",
+   "searches": [
+    {
+     "date": "2026-12-23",
+     "corpus": "prior-art sweep of 23 December 2026 (about 00:00-00:50 GMT): OpenAlex API searches, arXiv, Hexagon, Zenodo, GitHub repository search and the web; classical inverse-problems literature checked during an AI-assisted adversarial review",
+     "query": "Szego theorem truncated convolution eigenvalue count; finite Laplace transform singular values"
+    }
+   ],
+   "closestPriorWork": "Kac-Murdock-Szego 1953; Bertero-Grunbaum 1985; Lederman-Rokhlin 2015; Evidence Press integrated-hausdorff-moment-singular-values (doi:10.5281/zenodo.24734348), whose method served as a model",
+   "verdict": "known-cited",
+   "verdictNote": "standard method, credited; no new method is claimed"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "J. Terhorst and Y. S. Song, Fundamental limits on the accuracy of demographic inference based on the sample frequency spectrum, PNAS 112 (2015)",
+   "usedFor": "relation to the population-genetics literature",
+   "readWhat": "in full",
+   "evidenceLocator": "https://doi.org/10.1073/pnas.1503717112",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "S. Baharian and S. Gravel, On the decidability of population size histories from finite allele frequency spectra, Theor. Popul. Biol. 120 (2018)",
+   "usedFor": "relation to the population-genetics literature",
+   "readWhat": "in full",
+   "evidenceLocator": "https://doi.org/10.1016/j.tpb.2017.12.008",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Z. Rosen, A. Bhaskar, S. Roch and Y. S. Song, Geometry of the sample frequency spectrum and the perils of demographic inference, Genetics 210 (2018)",
+   "usedFor": "relation to the population-genetics literature",
+   "readWhat": "in full",
+   "evidenceLocator": "https://doi.org/10.1534/genetics.118.300733",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "J. G. McWhirter and E. R. Pike, J. Phys. A 11 (1978); M. Bertero, P. Boccacci and E. R. Pike, Proc. R. Soc. Lond. A 383 (1982)",
+   "usedFor": "classical status of the symbol and of the continuum count (Section 3)",
+   "readWhat": "read in full during the AI-assisted adversarial review; not re-read for the final draft (stated in the paper)",
+   "evidenceLocator": "https://doi.org/10.1098/rspa.1982.0117",
+   "date": "2026-12-23"
+  },
+  {
+   "citation": "Evidence Press releases sfs-identifiability-audit and integrated-hausdorff-moment-singular-values",
+   "usedFor": "Proposition 1 of the audit (xi = W_n c) used in Lemma 2; relation to earlier releases",
+   "readWhat": "in full",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.22029532",
+   "date": "2026-12-23"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The absolute constant h of Theorem 1 is proved to exist but is not evaluated",
+   "closingQuestion": "What is an explicit value of h?",
+   "triedOrSearched": "the chain of Hilbert-Schmidt bounds is explicit link by link except where absolute constants are absorbed",
+   "estimatedCost": "a careful bookkeeping pass through every lemma",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not needed for the asymptotic statement",
+   "whyNotClosedNow": "Section 6"
+  },
+  {
+   "limitation": "The error exponent 2/3 is not believed to be sharp; the numerics suggest an O(1) error",
+   "closingQuestion": "Is the error term O(1)?",
+   "triedOrSearched": "counts up to n = 6400 exceed the law by 0.8 to 2.8 with no trend; a trace-norm route is sketched in Remark 12",
+   "estimatedCost": "a new trace-norm estimate of the edge terms",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open research question",
+   "whyNotClosedNow": "Remark 12 and Section 6"
+  },
+  {
+   "limitation": "The classical sources McWhirter-Pike and Bertero-Boccacci-Pike were read during review but not re-read for the final draft",
+   "closingQuestion": "Do the final descriptions of the classical results match the sources?",
+   "triedOrSearched": "publishers' and authors' copies were not retrievable from the working environment when the final draft was prepared",
+   "estimatedCost": "library access",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "attribution only; no step of the proof depends on these papers",
+   "whyNotClosedNow": "Section 3, Sources"
+  },
+  {
+   "limitation": "The result concerns the linearisation at a constant population with Poisson noise and the log-time L2 geometry",
+   "closingQuestion": "What happens for other metrics or non-constant baselines?",
+   "triedOrSearched": "the flat time metric is noted to give another symbol",
+   "estimatedCost": "new analysis per geometry",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the stated theorem",
+   "whyNotClosedNow": "Section 6"
+  },
+  {
+   "limitation": "Not peer reviewed; not formalised; checks are internal and AI-assisted",
+   "closingQuestion": "Can a specialist confirm the proof?",
+   "triedOrSearched": "adversarial review by a separate AI model; all listed fixes applied; every number reproduced by the bundle",
+   "estimatedCost": "external refereeing",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external effort",
+   "whyNotClosedNow": "outside this release"
+  }
+ ],
+ "extensionScout": {
+  "by": "research coordinator, with AI-assisted review",
+  "date": "2026-12-23",
+  "proposals": [
+   "sharpen the error term to O(1) by trace-norm control",
+   "evaluate the absolute constant",
+   "extend to other metrics or baseline histories"
+  ],
+  "actions": [
+   "the O(1) conjecture is stated with its numerical support and a sketched route (Remark 12), not claimed",
+   "the constant is left unevaluated and the limitation is stated",
+   "other geometries are noted as outside the theorem"
+  ]
+ }
+}

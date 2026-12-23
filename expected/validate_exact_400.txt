@@ -1,0 +1,1 @@
+n=400 max|exact-float|/max=3.66e-13 counts>1e-2,1e-4,1e-6 exact [6, 10, 13] float [6, 10, 13] lam1 1.808379 1.808379
